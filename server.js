@@ -405,8 +405,8 @@ app.get(['/fertilizer-classic', '/fertilizer/classic', '/fertilizer-v1', '/ferti
   res.sendFile(path.join(__dirname, 'fertilizer_backup.html'));
 });
 
-// 2nd New Redesigned Website (Farmer 3D Portal with all 7 steps in 3D)
-app.get(['/fertilizer', '/fertilizer-new', '/fertilizer/new'], (req, res) => {
+// 2nd New Redesigned Website (Farmer 3D Portal with all 7 steps in 3D & 3D Architecture Mode)
+app.get(['/fertilizer', '/fertilizer-new', '/fertilizer/new', '/architecture', '/fertilizer/architecture'], (req, res) => {
   res.sendFile(path.join(__dirname, 'fertilizer.html'));
 });
 
@@ -624,7 +624,7 @@ app.get('*', (req, res) => {
   if (normalized === '/' || normalized === '/index.html') {
     return res.sendFile(path.join(__dirname, 'index.html'));
   }
-  if (normalized === '/fertilizer' || normalized === '/fertilizer.html' || normalized === '/fertilizer-new' || normalized === '/fertilizer/new') {
+  if (normalized === '/fertilizer' || normalized === '/fertilizer.html' || normalized === '/fertilizer-new' || normalized === '/fertilizer/new' || normalized === '/architecture' || normalized === '/fertilizer/architecture') {
     return res.sendFile(path.join(__dirname, 'fertilizer.html'));
   }
   if (normalized === '/fertilizer-classic' || normalized === '/fertilizer/classic' || normalized === '/fertilizer-v1' || normalized === '/fertilizer/v1' || normalized === '/model3') {

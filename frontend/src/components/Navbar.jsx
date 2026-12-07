@@ -1,8 +1,8 @@
 import React from 'react';
-import { Phone, Globe, Scan, Database } from 'lucide-react';
+import { Phone, Globe, Scan, Database, Cpu } from 'lucide-react';
 import { FARMER_TEXT } from '../data/mockBatches';
 
-export default function Navbar({ lang = 'hi', setLang, onOpenDataHub, onScanClick }) {
+export default function Navbar({ lang = 'hi', setLang, mode = 'farmer', setMode, onOpenDataHub, onScanClick }) {
   const t = FARMER_TEXT[lang];
 
   return (
@@ -29,7 +29,26 @@ export default function Navbar({ lang = 'hi', setLang, onOpenDataHub, onScanClic
         </a>
 
         {/* Center / Right Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          {/* 3D Internal Blockchain Architecture Mode Switcher */}
+          <button
+            onClick={() => setMode && setMode(mode === 'architecture' ? 'farmer' : 'architecture')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all border ${
+              mode === 'architecture'
+                ? 'bg-[#38BDF8] text-[#0B0B0C] border-[#38BDF8] shadow-lg'
+                : 'bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border-[#38BDF8]/40'
+            }`}
+            title="Switch between Farmer Portal and 3D Internal Blockchain Architecture Mode"
+          >
+            <Cpu className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">
+              {mode === 'architecture'
+                ? (lang === 'hi' ? '🌾 किसान पोर्टल' : '🌾 Farmer Portal')
+                : (lang === 'hi' ? '⛓️ 3D आंतरिक संरचना' : '⛓️ 3D Architecture')}
+            </span>
+            <span className="sm:hidden">{mode === 'architecture' ? '🌾 Portal' : '⛓️ 3D Arch'}</span>
+          </button>
+
           {/* Switcher to 1st Original Website (without any update) */}
           <a
             href="/fertilizer-classic"
@@ -37,8 +56,8 @@ export default function Navbar({ lang = 'hi', setLang, onOpenDataHub, onScanClic
             title="Switch to 1st Original Website (Classic Model 3 without update)"
           >
             <span>🏛️</span>
-            <span className="hidden sm:inline">{lang === 'hi' ? '1st ओरिजिनल वेबसाइट' : '1st Original Website'}</span>
-            <span className="sm:hidden">1st Web</span>
+            <span className="hidden xl:inline">{lang === 'hi' ? '1st ओरिजिनल वेबसाइट' : '1st Original Website'}</span>
+            <span className="xl:hidden">1st Web</span>
           </a>
 
           {/* Bilingual Language Switcher Button (Crucial for farmers) */}
