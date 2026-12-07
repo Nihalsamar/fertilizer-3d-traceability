@@ -31,13 +31,13 @@ export default function ArchitectureCanvas3D({
       return;
     }
     if (cameraPreset === 'orderer') {
-      targetCamPosRef.current.set(-1.5, 7.5, 8.2);
-      targetLookAtRef.current.set(-1.8, 1.5, -2.0);
+      targetCamPosRef.current.set(-1.8, 8.2, 10.0);
+      targetLookAtRef.current.set(-1.8, 1.4, -1.8);
       return;
     }
     if (cameraPreset === 'block') {
-      targetCamPosRef.current.set(10.8, 5.0, 6.2);
-      targetLookAtRef.current.set(7.5, 1.8, 2.2);
+      targetCamPosRef.current.set(11.4, 4.6, 8.8);
+      targetLookAtRef.current.set(9.4, 1.4, 2.2);
       return;
     }
     if (cameraPreset === 'peers') {
@@ -468,18 +468,18 @@ export default function ArchitectureCanvas3D({
     activeBlockGroup.add(blockHeaderMesh);
 
     // Sub-labels that appear when Block #1043 is exploded
-    const lblHeader = createLabelSprite('1. Block Header', 'Num #1043 • PrevHash + DataHash', 'rgba(8,25,40,0.95)', '#38BDF8', 2.8);
-    lblHeader.position.set(1.8, 2.35, 0);
+    const lblHeader = createLabelSprite('1. Block Header', 'Num #1043 • PrevHash + DataHash', 'rgba(8,25,40,0.95)', '#38BDF8', 2.45);
+    lblHeader.position.set(1.55, 2.35, 0);
     lblHeader.visible = false;
     activeBlockGroup.add(lblHeader);
 
-    const lblData = createLabelSprite('2. Block Data', 'Endorsed RWSet + Tx Signatures', 'rgba(35,18,8,0.95)', '#FF6A1A', 2.8);
-    lblData.position.set(1.8, 1.45, 0);
+    const lblData = createLabelSprite('2. Block Data', 'Endorsed RWSet + Tx Signatures', 'rgba(35,18,8,0.95)', '#FF6A1A', 2.45);
+    lblData.position.set(1.55, 1.38, 0);
     lblData.visible = false;
     activeBlockGroup.add(lblData);
 
-    const lblMeta = createLabelSprite('3. Block Metadata', 'Orderer RaftSig + Peer Valid Mask', 'rgba(8,30,20,0.95)', '#10B981', 2.8);
-    lblMeta.position.set(1.8, 0.55, 0);
+    const lblMeta = createLabelSprite('3. Block Metadata', 'Orderer RaftSig + Valid Mask', 'rgba(8,30,20,0.95)', '#10B981', 2.45);
+    lblMeta.position.set(1.55, 0.42, 0);
     lblMeta.visible = false;
     activeBlockGroup.add(lblMeta);
 

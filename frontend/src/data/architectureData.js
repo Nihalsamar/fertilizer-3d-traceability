@@ -266,8 +266,8 @@ export const ARCHITECTURE_STEPS = [
   {
     step: 7,
     focusNode: 'block_anatomy',
-    camPos: [10.5, 5.2, 6.2],
-    camTarget: [7.5, 1.8, 2.2],
+    camPos: [11.4, 4.6, 8.8],
+    camTarget: [9.4, 1.4, 2.2],
     badgeEn: 'STEP 7 · INSIDE A BLOCK (3D EXPLODED)',
     badgeHi: 'चरण 7 · ब्लॉक के अंदर क्या होता है? (3D संरचना)',
     titleEn: 'Anatomy of a Hyperledger Fabric Block',
